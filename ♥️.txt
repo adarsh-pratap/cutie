@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 🌸</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle, #47152f, #100515);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+h2 {
+  position: absolute;
+  top: 12%;
+  color: #ffc0df;
+  font-style: italic;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #ff329c;
+}
+
+.flower {
+  position: relative;
+  width: 230px;
+  height: 270px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: float 3s ease-in-out infinite;
+}
+
+.bloom {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  width: 200px;
+  height: 190px;
+}
+
+.petal {
+  position: absolute;
+  width: 75px;
+  height: 105px;
+  top: 25px;
+  left: 62px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(145deg, #ffe0f0, #ff5ca8, #a80d60);
+  box-shadow: inset -5px -8px 15px #890b4d,
+              0 0 18px #ff4c9c;
+  transform-origin: 50% 90%;
+  transition: transform 1.7s cubic-bezier(.2,.8,.2,1);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) scale(.25); }
+.petal:nth-child(2) { transform: rotate(60deg) scale(.25); }
+.petal:nth-child(3) { transform: rotate(120deg) scale(.25); }
+.petal:nth-child(4) { transform: rotate(180deg) scale(.25); }
+.petal:nth-child(5) { transform: rotate(240deg) scale(.25); }
+.petal:nth-child(6) { transform: rotate(300deg) scale(.25); }
+
+.center {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: 75px;
+  left: 76px;
+  border-radius: 50%;
+  background: radial-gradient(#fff6a5, #ffb52e);
+  box-shadow: 0 0 35px #ffda6b;
+  transform: scale(0);
+  opacity: 0;
+  transition: 1s 1s;
+  z-index: 3;
+}
+
+.stem {
+  position: absolute;
+  width: 8px;
+  height: 125px;
+  top: 160px;
+  left: 111px;
+  border-radius: 10px;
+  background: linear-gradient(to right, #176b32, #76db77);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: 1.2s .5s;
+}
+
+.leaf {
+  position: absolute;
+  top: 220px;
+  left: 112px;
+  width: 60px;
+  height: 30px;
+  background: #43b75d;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg) scale(0);
+  transition: 1s 1s;
+}
+
+.flower.open .petal:nth-child(1) {
+  transform: rotate(0deg) scale(1);
+}
+.flower.open .petal:nth-child(2) {
+  transform: rotate(60deg) scale(1);
+}
+.flower.open .petal:nth-child(3) {
+  transform: rotate(120deg) scale(1);
+}
+.flower.open .petal:nth-child(4) {
+  transform: rotate(180deg) scale(1);
+}
+.flower.open .petal:nth-child(5) {
+  transform: rotate(240deg) scale(1);
+}
+.flower.open .petal:nth-child(6) {
+  transform: rotate(300deg) scale(1);
+}
+
+.flower.open .center {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.flower.open .stem {
+  transform: scaleY(1);
+}
+
+.flower.open .leaf {
+  transform: rotate(-25deg) scale(1);
+}
+
+.tap {
+  margin-top: 5px;
+  color: #ffc0df;
+  letter-spacing: 3px;
+  animation: pulse 1.5s infinite;
+}
+
+.message {
+  position: absolute;
+  bottom: 12%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(25px) scale(.7);
+  transition: 1.5s;
+  width: 100%;
+  pointer-events: none;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.message h1 {
+  color: #ffb6da;
+  font-size: 38px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #ff248f,
+               0 0 35px #ff248f;
+}
+
+.message p {
+  color: #ffe1f0;
+  margin-top: 15px;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: rise 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="heading">This is for you ✨</h2>
+
+<div class="flower" id="flower">
+  <div class="bloom">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+  </div>
+
+  <div class="stem"></div>
+  <div class="leaf"></div>
+</div>
+
+<div class="tap" id="tap">♡ TAP THE FLOWER ♡</div>
+
+<div class="message" id="message">
+  <h1>I LOVE YOU ❤️</h1>
+  <p>You are as beautiful as this flower 🌷</p>
+  <p>♡ You are special ♡</p>
+</div>
+
+<script>
+const flower = document.getElementById("flower");
+const message = document.getElementById("message");
+const tap = document.getElementById("tap");
+const heading = document.getElementById("heading");
+
+let opened = false;
+
+flower.addEventListener("click", () => {
+  if (opened) return;
+  opened = true;
+
+  flower.classList.add("open");
+  tap.style.opacity = "0";
+  heading.innerText = "A little surprise for you 💗";
+
+  setTimeout(() => {
+    message.classList.add("show");
+    heading.innerText = "Made with love ♡";
+  }, 2200);
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["♥", "♡", "💗", "✨", "🌸"][
+      Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.color = "#ff9dce";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+});
+</script>
+
+</body>
+</html>
